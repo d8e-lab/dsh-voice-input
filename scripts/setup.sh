@@ -67,7 +67,7 @@ fi
 
 if ! "$PYTHON" -c "import qwen_asr" >/dev/null 2>&1; then
   echo "voice-input: installing qwen-asr into $VENV_DIR"
-  install_python_package qwen-asr
+  install_python_package qwen-asr==0.0.6
 fi
 
 if [[ -f "$WORKER_PROJECT/pyproject.toml" ]] && ! "$PYTHON" -c "import dsh_voice_input_worker" >/dev/null 2>&1; then

@@ -1,0 +1,48 @@
+{
+  "name": "@local/voice-input",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Composer voice input with the local Qwen3-ASR-1.7B model, Alt+Shift+V toggle, and a speech-to-text annotation attached to the sent prompt",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d8e-lab/dsh-voice-input.git"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "python",
+    "src",
+    "scripts",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-shortcuts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Voice input",
+    "description": "Dictate into the message composer with the local Qwen3-ASR-1.7B model. Press Alt+Shift+V to start recording and Alt+Shift+V again to stop; a microphone button in the composer toolbar does the same. Speech is transcribed progressively into the composer draft, replacing earlier characters when later context revises them, and stopping only finishes the remaining tail. The final transcript is inserted together with a configurable note telling the model that the text came from speech-to-text and may contain recognition errors. Recognition runs on the machine hosting DSH through a Python worker; setup prepares that environment and downloads the model."
+  }
+}

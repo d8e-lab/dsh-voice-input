@@ -1,0 +1,14 @@
+# Local voice input for the Web composer. The setup script prepares the
+# Python environment and Qwen3-ASR-1.7B weights under dataDir.
+- insert:
+    - id: voice-input
+      name: '@local/voice-input'
+      config:
+        dataDir: !!js dshHomePath('voice-input')
+        device: auto
+        dtype: auto
+        language: auto
+        shortcut:
+          code: KeyV
+          modifiers: [alt, shift]
+        annotation: '【语音转文字，可能存在同音字或识别错误，请结合上下文理解用户意图】'

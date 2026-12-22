@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dsh-voice-input-worker"
+version = "1.0.0"
+description = "Local Qwen3-ASR-1.7B JSON-lines worker for the DSH voice input plugin"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "numpy>=1.26",
+  "soundfile>=0.12",
+  "qwen-asr==0.0.6",
+]
+
+[project.scripts]
+dsh-voice-input-worker = "dsh_voice_input_worker.worker:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dsh_voice_input_worker"]
+
+[dependency-groups]
+test = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
